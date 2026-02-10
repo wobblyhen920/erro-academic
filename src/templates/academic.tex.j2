@@ -1,0 +1,269 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.4cm,right=2.4cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{ebgaramond}
+\usepackage[default]{sourcesanspro}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\urlstyle{same}
+\microtypesetup{protrusion=true,expansion=true}
+
+% ── Prevent widows/orphans
+\widowpenalty=10000
+\clubpenalty=10000
+
+% ── Colors
+\definecolor{accent}{HTML}{6B2D3E}
+\definecolor{ink}{HTML}{141218}
+\definecolor{ink2}{HTML}{3D3A42}
+\definecolor{muted}{HTML}{7A7680}
+\definecolor{faint}{HTML}{A8A4AE}
+\definecolor{rulecol}{HTML}{D8D5CF}
+\definecolor{rulelight}{HTML}{E8E6E1}
+\definecolor{accentbg}{HTML}{F5F0F1}
+
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ── Garamond helper
+\newcommand{\gara}[1]{{\fontfamily{EBGaramond-LF}\selectfont #1}}
+
+% ── Section heading with extending rule
+% Keeps with following content (no orphaned headers)
+\newcommand{\sect}[1]{%
+  \par\vspace{1.4em}%
+  \noindent
+  \gara{\large\bfseries\color{ink} #1}%
+  \quad{\color{rulecol}\leaders\hrule height 0.4pt\hfill\kern0pt}%
+  \par\nobreak\vspace{0.6em}%
+}
+
+% ── Publication category badge
+\newcommand{\pubcat}[2]{%
+  \par\vspace{0.7em}%
+  \noindent
+  \raisebox{0.1em}{\footnotesize\color{white}\colorbox{accent}{\;\bfseries\,#2\,\;}}%
+  \;\;\gara{\normalsize\bfseries\itshape\color{ink2} #1}%
+  \par\vspace{0.3em}%
+}
+
+% ── Footer only on last page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{%
+  \ifnum\value{page}=\getpagerefnumber{LastPage}%
+    {\color{rulecol}\rule{\textwidth}{0.3pt}}\\[4pt]%
+    {\scriptsize\color{muted} \jvar{misc.footnote}}\\[2pt]%
+    {\scriptsize\itshape\color{muted} \jvar{misc.location}, \jvar{misc.date}}%
+  \fi%
+}
+
+\begin{document}
+
+% ══════════════════════════════════════
+%   HEADER
+% ══════════════════════════════════════
+
+{\sffamily\scriptsize\bfseries\color{accent}CURRICULUM VITAE}
+
+\vspace{0.5em}
+
+\gara{\fontsize{28}{32}\selectfont\bfseries\color{ink} \jvar{personal.name}}
+
+\vspace{0.15em}
+
+\gara{\large\itshape\color{muted} \jvar{personal.title}}
+
+\vspace{0.7em}
+
+{\color{ink}\rule{\textwidth}{0.7pt}}
+
+\vspace{0.6em}
+
+{\footnotesize\color{muted}%
+\href{mailto:\jvar{personal.email}}{\jvar{personal.email}}\quad\textcolor{rulecol}{|}\quad%
+\jvar{personal.phone}\quad\textcolor{rulecol}{|}\quad%
+\jvar{personal.address}, \jvar{personal.city}\quad\textcolor{rulecol}{|}\quad%
+\jvar{personal.birth_date}}
+
+\vspace{0.8em}
+
+{\small\color{ink2}\setlength{\baselineskip}{14pt} \jvar{personal.bio}}
+
+% ══════════════════════════════════════
+%   FORMAZIONE
+% ══════════════════════════════════════
+
+\sect{\jvar{education.label}}
+
+\jblock{for entry in education.entries}
+\noindent
+\makebox[3.2em][r]{\footnotesize\bfseries\color{accent} \jvar{entry.date}}\hspace{0.8em}%
+\begin{minipage}[t]{\dimexpr\textwidth-4em}%
+\gara{\bfseries \jvar{entry.degree}}\enspace\gara{\itshape ---\enspace \jvar{entry.field}}\\[-0.3em]
+{\footnotesize\color{muted} \jvar{entry.school}}%
+\end{minipage}%
+\jblock{if not loop.last}\par\vspace{0.6em}\jblock{endif}
+\jblock{endfor}
+
+% ══════════════════════════════════════
+%   ESPERIENZA PROFESSIONALE
+% ══════════════════════════════════════
+
+\sect{\jvar{work.label}}
+
+\jblock{for entry in work.entries}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{6.5em}@{\hspace{0.9em}}X@{}}
+{\footnotesize\color{faint} \jvar{entry.from}\,--\,\jvar{entry.to}} &
+{\bfseries \jvar{entry.role}}\enspace---\enspace{\itshape \jvar{entry.institution}}\\[-0.15em]
+& {\footnotesize\color{muted}\RaggedRight \jvar{entry.description}}
+\end{tabularx}%
+\jblock{if not loop.last}\par\vspace{0.15em}{\color{rulelight}\hrule height 0.3pt}\vspace{0.15em}\jblock{endif}
+\jblock{endfor}
+
+% ══════════════════════════════════════
+%   PROGETTI
+% ══════════════════════════════════════
+
+\sect{\jvar{projects.label}}
+
+\jblock{for entry in projects.entries}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{6.5em}@{\hspace{0.9em}}X@{}}
+{\footnotesize\color{faint} \jvar{entry.from}\,--\,\jvar{entry.to}} &
+\gara{\bfseries \jvar{entry.name}}\\[-0.25em]
+& {\sffamily\scriptsize\bfseries\color{accent}\MakeUppercase{ \jvar{entry.role}}}\enspace---\enspace{\itshape\footnotesize\color{muted} \jvar{entry.funder}}\\[-0.2em]
+& {\footnotesize\color{muted}\RaggedRight \jvar{entry.description}}
+\end{tabularx}%
+\jblock{if not loop.last}\par\vspace{0.15em}{\color{rulelight}\hrule height 0.3pt}\vspace{0.15em}\jblock{endif}
+\jblock{endfor}
+
+% ══════════════════════════════════════
+%   PUBBLICAZIONI
+% ══════════════════════════════════════
+
+\sect{\jvar{publications.label}}
+
+\pubcat{\jvar{publications.monografie.label}}{\jvar{publications.monografie.entries|length}}
+\begin{enumerate}[leftmargin=1.5em,label={\scriptsize\color{muted}\arabic*.},itemsep=2pt,parsep=0pt,topsep=0pt]
+\jblock{for entry in publications.monografie.entries}
+\item {\footnotesize\color{ink2} \jvar{entry}}
+\jblock{endfor}
+\end{enumerate}
+
+\pubcat{\jvar{publications.curatele.label}}{\jvar{publications.curatele.entries|length}}
+\begin{enumerate}[leftmargin=1.5em,label={\scriptsize\color{muted}\arabic*.},itemsep=2pt,parsep=0pt,topsep=0pt]
+\jblock{for entry in publications.curatele.entries}
+\item {\footnotesize\color{ink2} \jvar{entry}}
+\jblock{endfor}
+\end{enumerate}
+
+\pubcat{\jvar{publications.articoli.label}}{\jvar{publications.articoli.entries|length}}
+\begin{enumerate}[leftmargin=1.5em,label={\scriptsize\color{muted}\arabic*.},itemsep=2pt,parsep=0pt,topsep=0pt]
+\jblock{for entry in publications.articoli.entries}
+\item {\footnotesize\color{ink2} \jvar{entry}}
+\jblock{endfor}
+\end{enumerate}
+
+\pubcat{\jvar{publications.capitoli.label}}{\jvar{publications.capitoli.entries|length}}
+\begin{enumerate}[leftmargin=1.5em,label={\scriptsize\color{muted}\arabic*.},itemsep=2pt,parsep=0pt,topsep=0pt]
+\jblock{for entry in publications.capitoli.entries}
+\item {\footnotesize\color{ink2} \jvar{entry}}
+\jblock{endfor}
+\end{enumerate}
+
+\pubcat{\jvar{publications.atti.label}}{\jvar{publications.atti.entries|length}}
+\begin{enumerate}[leftmargin=1.5em,label={\scriptsize\color{muted}\arabic*.},itemsep=2pt,parsep=0pt,topsep=0pt]
+\jblock{for entry in publications.atti.entries}
+\item {\footnotesize\color{ink2} \jvar{entry}}
+\jblock{endfor}
+\end{enumerate}
+
+\pubcat{\jvar{publications.recensioni.label}}{\jvar{publications.recensioni.entries|length}}
+\begin{enumerate}[leftmargin=1.5em,label={\scriptsize\color{muted}\arabic*.},itemsep=2pt,parsep=0pt,topsep=0pt]
+\jblock{for entry in publications.recensioni.entries}
+\item {\footnotesize\color{ink2} \jvar{entry}}
+\jblock{endfor}
+\end{enumerate}
+
+% ══════════════════════════════════════
+%   COMUNICAZIONI SCIENTIFICHE
+% ══════════════════════════════════════
+
+\sect{\jvar{conferences.label}}
+
+\jblock{for entry in conferences.entries}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{2.2em}@{\hspace{0.7em}}X@{}}
+\gara{\Large\bfseries\color{rulecol} \jvar{entry.date}} &
+{\small\bfseries \jvar{entry.title}}\\[-0.2em]
+& {\footnotesize\itshape\color{muted} con \jvar{entry.coauthors}}\\[-0.25em]
+& {\footnotesize\color{faint} \jvar{entry.event}\enspace\textcolor{accent}{\textbullet}\enspace \jvar{entry.location}}
+\end{tabularx}%
+\jblock{if not loop.last}\par\vspace{0.3em}\jblock{endif}
+\jblock{endfor}
+
+% ══════════════════════════════════════
+%   ATTIVITÀ DIDATTICA
+% ══════════════════════════════════════
+
+\sect{\jvar{teaching.label}}
+
+\noindent
+\colorbox{accentbg}{%
+\hspace{0.2em}\textcolor{accent}{\rule{2pt}{0.9em}}\hspace{0.6em}%
+\begin{minipage}[t]{\dimexpr\textwidth-2.4em}%
+\vspace{0.4em}%
+{\small\color{ink2} \jvar{teaching.description}}%
+\vspace{0.4em}%
+\end{minipage}%
+}
+
+% ══════════════════════════════════════
+%   COMPETENZE · LINGUE · AFFILIAZIONI
+% ══════════════════════════════════════
+
+\noindent
+\begin{minipage}[t]{0.52\textwidth}
+\sect{\jvar{skills.label}}
+\jblock{for entry in skills.entries}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{6em}@{\hspace{0.5em}}X@{}}
+{\sffamily\scriptsize\bfseries\color{ink}\MakeUppercase{ \jvar{entry.category}}} &
+{\footnotesize\color{muted} \jvar{entry.content}}
+\end{tabularx}%
+\jblock{if not loop.last}\par\vspace{0.15em}{\color{rulelight}\hrule height 0.2pt}\vspace{0.15em}\jblock{endif}
+\jblock{endfor}
+\end{minipage}%
+\hfill%
+\begin{minipage}[t]{0.43\textwidth}
+\sect{\jvar{languages.label}}
+\jblock{for entry in languages.entries}
+\noindent
+{\small\bfseries \jvar{entry.name}}\hfill{\scriptsize\bfseries\color{white}\colorbox{muted}{\;\jvar{entry.proficiency}\;}}%
+\jblock{if not loop.last}\par\vspace{0.25em}\jblock{endif}
+\jblock{endfor}
+
+\sect{\jvar{affiliations.label}}
+\jblock{for entry in affiliations.entries}
+\noindent{\footnotesize\color{accent}\textbullet}\enspace{\footnotesize\color{ink2} \jvar{entry.name}}%
+\jblock{if not loop.last}\par\vspace{0.2em}\jblock{endif}
+\jblock{endfor}
+\end{minipage}
+
+\label{LastPage}
+
+\end{document}

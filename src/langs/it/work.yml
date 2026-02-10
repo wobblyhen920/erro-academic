@@ -1,0 +1,64 @@
+work:
+  label: Esperienza professionale
+  entries:
+  - role: Consulente di ricerca
+    institution: IREF - Istituto di Ricerche Educative e Formative
+    from: 2024
+    to: in corso
+    description: Progettazione e partecipazione a numerose ricerche su temi di partecipazione, politica, educazione, lavoro. Literature review, mappatura degli attori, interviste semi-strutturate, elaborazione di questionari, analisi bivariata, scrittura collaborativa e presentazione di contributi scientifici.
+  - role: Consulente di ricerca
+    institution: Associazione Futuri Probabili <br>Progetto <em>Allenarsi al Futuro</em>
+    from: 2025
+    to: in corso
+    description: Progettazione di un questionario sulla povertà educativa e la dispersione scolastica. Progettazione e conduzione di studi di caso qualitativi in scuole italiane. Scrittura collaborativa di report.
+  - role: Consulente di ricerca 
+    institution: Università "Sapienza" di Roma, Dipartimento di Comunicazione e Ricerca Sociale <br>Progetto <em>Interaction of the Virtual Auditorium</em>
+    from: 2024
+    to: 2025
+    description: Literature review sulla digitalizzazione dei processi educativi nell'università a livello di policy e di pratiche. Scrittura collaborativa di contributi scientifici.
+  - role: Consulente di ricerca 
+    institution: Università "Sapienza" di Roma, Dipartimento di Scienze Sociali ed Economiche <br>Progetto <em>Le scelte educative degli studenti del Lazio</em>
+    from: 2023
+    to: 2025
+    description: Literature review sulle scelte educative e le traiettorie scolastiche. Progettazione di un questionario sulle scelte educative per gli studenti del Lazio. Scrittura collaborativa di contributi scientifici.
+  - role: Consulente di ricerca
+    institution: Fondazione Rocca e Fondazione Agnelli <br>Progetto <em>Divari territoriali negli apprendimenti scolastici</em>
+    from: 2022
+    to: 2024
+    description: Literature review sui divari territoriali negli apprendimenti scolastici. Progettazione di un questionario. Progettazione e conduzione di studi di caso qualitativi in scuole italiane. Scrittura collaborativa e presentazione di report.
+  - role: Consulente di ricerca
+    institution: Intercultura ONLUS <br>Progetto <em>Gli effettei della mobilità studentesca</em>
+    from: 2021
+    to: 2023
+    description: Mobilità internazionale ed educazione civica. Literature review, focus group con attori scolastici, analisi statistiche su dati secondari (SPSS), elaborazione di presentazioni, report e articoli scientifici.
+  - role: Assegnista di ricerca
+    institution: Università "Sapienza" di Roma <br>Progetto <em>La qualità della comunicazione pubblica social alla sfida della trasformazione digitale III (QCPS III)</em>
+    from: 2022
+    to: 2023
+    description: Literature review, mappatura degli attori, interviste semi-strutturate a 20+ soggetti con coding e analisi tematica (NVivo), analisi del contenuto visuale su siti web, elaborazione di un questionario, scrittura collaborativa di contributi scientifici.
+  - role: Assegnista di ricerca
+    institution: Università "Sapienza" di Roma <br>Progetto <em>La qualità della comunicazione pubblica social alla sfida della trasformazione digitale II (QCPS II)</em>
+    from: 2021
+    to: 2022
+    description: Literature review, mappatura degli attori, interviste semi-strutturate a 20+ soggetti con coding e analisi tematica (NVivo), analisi del contenuto visuale su siti web, elaborazione di un questionario, scrittura collaborativa di contributi scientifici.
+  - role: Ricercatore (Bandi di ricerca competitivi)
+    institution: Università "Sapienza" di Roma
+    from: 2017
+    to: 2023
+    description: Literature review, interviste semi-strutturate, etnografia digitale, diary studies in cinque contratti di ricerca su tematiche di educazione, politica e tecnologia. Tre finanziamenti ottenuti attraverso proposte vincenti in bandi di ricerca competitivi.
+  - role: Ricercatore PhD
+    institution: Università "Sapienza" di Roma
+    from: 2017
+    to: 2021
+    description: 'Digital technologies in education: Processes, practices, ecologies. Literature review, interviste con analisi tematica interpretativa, etnografia digitale, analisi delle politiche europee e nazionali, studio delle pratiche d''uso delle tecnologie digitali nell''istruzione durante il periodo pandemico.'
+  - role: Tirocinante di ricerca
+    institution: Università "Sapienza" di Roma
+    from: 2017
+    to: 2017
+    description: Densità delle esperienze formative nel percorso universitario. Mappatura degli attori, elaborazione di un
+      questionario, analisi statistica.
+  - role: Tirocinante di ricerca
+    institution: C.N.R. - I.R.P.P.S.
+    from: 2016
+    to: 2017
+    description: Rappresentazione dei migranti nei libri di testo e nei media. Literature review, analisi del contenuto (su quotidiani e manuali scolastici), scrittura collaborativa di contributi scientifici.

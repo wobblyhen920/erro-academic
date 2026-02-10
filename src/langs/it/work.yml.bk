@@ -1,0 +1,49 @@
+work:
+  label: Esperienza professionale
+  entries:
+  - role: Consulente di ricerca
+    institution: IREF - Istituto di Ricerche Educative e Formative
+    from: 2024
+    to: presente
+    description: La qualità della comunicazione pubblica social alla sfida della trasformazione digitale. Literature review,
+      mappatura degli attori, interviste semi-strutturate a 20+ soggetti con coding e analisi tematica (NVivo), analisi del
+      contenuto visuale su siti web, elaborazione di un questionario, scrittura collaborativa di contributi scientifici.
+  - role: Assegnista di Ricerca
+    institution: Università "Sapienza" di Roma
+    from: 2021
+    to: 2023
+    description: La qualità della comunicazione pubblica social alla sfida della trasformazione digitale.<br> Literature review,
+      mappatura degli attori, interviste semi-strutturate a 20+ soggetti con coding e analisi tematica (NVivo), analisi del
+      contenuto visuale su siti web, elaborazione di un questionario, scrittura collaborativa di contributi scientifici.
+  - role: Research Consultant
+    institution: Intercultura ONLUS
+    from: 2021
+    to: 2023
+    description: Mobilità internazionale ed educazione civica. Literature review, focus group con attori scolastici, analisi
+      statistiche su dati secondari (SPSS), elaborazione di presentazioni, report e articoli scientifici.
+  - role: Researcher
+    institution: Università "Sapienza" di Roma
+    from: 2017
+    to: 2023
+    description: Literature review, interviste semi-strutturate, etnografia digitale, diary studies in cinque contratti di
+      ricerca su tematiche di educazione, politica e tecnologia. Tre finanziamenti ottenuti attraverso proposte vincenti in
+      bandi di ricerca competitivi.
+  - role: PhD Researcher
+    institution: Università "Sapienza" di Roma
+    from: 2017
+    to: 2021
+    description: 'Digital technologies in education: Processes, practices, ecologies. Literature review, interviste con analisi
+      tematica interpretativa, etnografia digitale, analisi delle politiche europee e nazionali, studio delle pratiche d''uso
+      delle tecnologie digitali nell''istruzione durante il periodo pandemico.'
+  - role: Research Intern
+    institution: Università "Sapienza" di Roma
+    from: 2017
+    to: 2017
+    description: Densità delle esperienze formative nel percorso universitario. Mappatura degli attori, elaborazione di un
+      questionario, analisi statistica.
+  - role: Research Intern
+    institution: C.N.R. - I.R.P.P.S.
+    from: 2016
+    to: 2017
+    description: Rappresentazione dei migranti nei libri di testo e nei media. Literature review, analisi del contenuto (su
+      quotidiani e manuali scolastici), scrittura collaborativa di contributi scientifici.

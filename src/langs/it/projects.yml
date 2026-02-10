@@ -1,0 +1,21 @@
+projects:
+  label: Progetti
+  entries:
+    - name: Scuolaindati.it
+      role: Progettista/Sviluppatore
+      from: 2026
+      to: in corso
+      description: 'Scuola in Dati è un archivio ricomposto ed esplorabile di dati pubblici sulle scuole italiane (Scuola in Chiaro + RAV) ottenuti tramite web scraping. Prende dati scolastici pubblici italiani oggi dispersi in pagine web ed endpoint pensati per la consultazione manuale, e li trasforma in dataset ordinati e riutilizzabili. (<a href="https://scuolaindati.it/info" target="_blank">scuolaindati.it/info</a>)'
+
+    - name: CONI Scraper
+      role: Progettista/Sviluppatore
+      from: 2025
+      to: in corso
+      description: 'CONI Scraper estrae informazioni su società sportive dilettantistiche tramite web scraping dalle pagine del Registro BAS 2.0 e dal Registro CIP 2.0 presenti nel sito ufficiale del CONI. (<a href="https://github.com/wobblyhen920/CONI-Registro-Societ-Sportive-scraper" target="_blank">github.com/wobblyhen920/CONI-Registro-Societ-Sportive-scraper</a>)'
+
+    - name: RUNTS Scraper
+      role: Progettista/Sviluppatore
+      from: 2025
+      to: in corso
+      description: 'RUNTS Scraper consente lo scraping automatico di dati dal Registro Unico Nazionale del Terzo Settore (RUNTS) sul sito del Ministero del Lavoro e delle Politiche Sociali. (<a href="https://github.com/wobblyhen920/runts_scraper" target="_blank">github.com/wobblyhen920/runts_scraper</a>)'
+

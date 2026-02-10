@@ -1,0 +1,24 @@
+education:
+  label: Formazione
+  entries:
+  - degree: Dottorato di Ricerca
+    field: Applied Social Sciences
+    school: Università "Sapienza" di Roma
+    date: 2021
+  - degree: Provalis Training Workshop in Siena (QDA Miner 5 and WordStat 8)
+    school: Università di Siena
+    date: 2019
+  - degree: Partecipazione alla Summer School in European Education Studies (SUSEES)
+    school: Università di Napoli "Federico II"
+    date: 2018
+  - degree: Laurea Magistrale
+    field: Scienze Sociali Applicate
+    school: Università "Sapienza" di Roma
+    date: 2017
+  - degree: Partecipazione alla "Scuola Estiva sul Metodo e la Ricerca Sociale"
+    school: Università di Salerno e Associazione Paideia
+    date: 2016
+  - degree: Laurea Triennale
+    field: Sociologia
+    school: Università "Sapienza" di Roma
+    date: 2014

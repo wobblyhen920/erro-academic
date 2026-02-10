@@ -1,0 +1,43 @@
+#!/bin/bash
+
+set -uo pipefail
+
+cd "${BUILD_DIR}"
+
+# Move non-TeX rendered files (html, txt) if they exist
+for ext in html txt; do
+	for f in templates/*."${ext}"; do
+		[ -e "${f}" ] && mv -f "${f}" ./
+	done
+done
+
+# Compile TeX templates to PDF (non-fatal: missing fonts/packages are OK)
+#for template_tex in templates/*.tex; do
+#	[ -e "${template_tex}" ] || continue
+#	cp "${template_tex}" ./
+#	base=$(basename "${template_tex}" .tex)
+#	pdflatex -synctex=1 -interaction=nonstopmode "${template_tex}" 2>/dev/null || true
+#	if [ ! -f "${base}.pdf" ]; then
+#		echo "warning: no PDF produced for ${template_tex} (missing packages?)"
+#	fi
+#done
+
+# Compile TeX templates to PDF (non-fatal: missing fonts/packages are OK)
+for template_tex in templates/*.tex; do
+       [ -e "${template_tex}" ] || continue
+       cp "${template_tex}" ./
+       base=$(basename "${template_tex}" .tex)
+       weasyprint academic_it.html "${template_tex}" 2>/dev/null || true
+       if [ ! -f "${base}.pdf" ]; then
+               echo "warning: no PDF produced for ${template_tex} (missing packages?)"
+       fi
+done
+
+
+# Clean up LaTeX artifacts, keep final outputs
+find . -maxdepth 1 -type f \
+	-not -name '*.pdf' \
+	-not -name '*.html' \
+	-not -name '*.txt' \
+	-not -name '*.tex' \
+	-delete 2>/dev/null || true

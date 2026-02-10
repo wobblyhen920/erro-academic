@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="it">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><jvar personal.name /> — <jvar personal.title /></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════
+           RESET & VARIABLES
+           ═══════════════════════════════════════ */
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+        :root {
+            --serif: 'Cormorant Garamond', 'Georgia', serif;
+            --sans: 'Libre Franklin', 'Helvetica Neue', sans-serif;
+
+            --ink: #141218;
+            --ink-secondary: #3d3a42;
+            --ink-muted: #7a7680;
+            --ink-faint: #a8a4ae;
+
+            --bg: #f7f6f3;
+            --bg-warm: #efeee9;
+            --bg-card: #ffffff;
+
+            --accent: #6b2d3e;
+            --accent-hover: #8a3a50;
+            --accent-bg: rgba(107,45,62,0.05);
+            --accent-border: rgba(107,45,62,0.15);
+
+            --rule: #d8d5cf;
+            --rule-light: #e8e6e1;
+
+            --radius: 3px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+            --shadow-md: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        /* ═══════════════════════════════════════
+           BASE
+           ═══════════════════════════════════════ */
+        html { font-size: 15px; scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--sans);
+            color: var(--ink);
+            background: var(--bg);
+            line-height: 1.62;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+        a:hover { color: var(--accent-hover); }
+
+        /* ═══════════════════════════════════════
+           PAGE SHELL
+           ═══════════════════════════════════════ */
+        .page {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ═══════════════════════════════════════
+           ENTRANCE ANIMATIONS
+           ═══════════════════════════════════════ */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        @keyframes lineGrow {
+            from { transform: scaleX(0); }
+            to   { transform: scaleX(1); }
+        }
+
+        .animate-up {
+            opacity: 0;
+            animation: fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) forwards;
+        }
+
+        .animate-fade {
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* ═══════════════════════════════════════
+           HEADER
+           ═══════════════════════════════════════ */
+        .header {
+            padding: 4rem 0 3rem;
+            position: relative;
+        }
+
+        .header__eyebrow {
+            font-family: var(--sans);
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--accent);
+            margin-bottom: 0.6rem;
+            animation-delay: 0.05s;
+        }
+
+        .header__name {
+            font-family: var(--serif);
+            font-size: 3.4rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.05;
+            color: var(--ink);
+            animation-delay: 0.12s;
+        }
+
+        .header__title {
+            font-family: var(--serif);
+            font-size: 1.3rem;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--ink-muted);
+            margin-top: 0.25rem;
+            animation-delay: 0.18s;
+        }
+
+        .header__rule {
+            display: block;
+            width: 100%;
+            height: 1px;
+            background: var(--ink);
+            margin: 1.6rem 0;
+            transform-origin: left;
+            animation: lineGrow 0.8s cubic-bezier(0.22,1,0.36,1) 0.3s forwards;
+            transform: scaleX(0);
+        }
+
+        .header__meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem 1.8rem;
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+            font-weight: 300;
+            animation-delay: 0.4s;
+        }
+
+        .header__meta a { color: var(--ink-muted); border-bottom: 1px solid transparent; transition: all 0.2s; }
+        .header__meta a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+        .header__bio {
+            margin-top: 1.6rem;
+            font-size: 0.92rem;
+            color: var(--ink-secondary);
+            line-height: 1.72;
+            max-width: 640px;
+            animation-delay: 0.5s;
+        }
+
+        /* ═══════════════════════════════════════
+           SECTIONS
+           ═══════════════════════════════════════ */
+        .section {
+            margin-bottom: 3.2rem;
+        }
+
+        .section__header {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .section__heading {
+            font-family: var(--serif);
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--ink);
+            white-space: nowrap;
+        }
+
+        .section__line {
+            flex: 1;
+            height: 1px;
+            background: var(--rule);
+            position: relative;
+            top: -2px;
+        }
+
+        .section__count {
+            font-family: var(--sans);
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--ink-faint);
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+
+        /* ═══════════════════════════════════════
+           WORK TIMELINE
+           ═══════════════════════════════════════ */
+        .timeline { list-style: none; }
+
+        .timeline__item {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 0 1.6rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--rule-light);
+            transition: background 0.2s;
+        }
+
+        .timeline__item:last-child { border-bottom: none; }
+
+        .timeline__item:hover {
+            background: var(--accent-bg);
+            margin: 0 -0.8rem;
+            padding-left: 0.8rem;
+            padding-right: 0.8rem;
+            border-radius: var(--radius);
+        }
+
+        .timeline__dates {
+            font-size: 0.78rem;
+            color: var(--ink-faint);
+            padding-top: 0.2rem;
+            font-variant-numeric: tabular-nums;
+            font-weight: 400;
+        }
+
+        .timeline__role {
+            font-weight: 600;
+            font-size: 0.93rem;
+            line-height: 1.3;
+        }
+
+        .timeline__institution {
+            font-style: italic;
+            color: var(--ink-muted);
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline__desc {
+            font-size: 0.83rem;
+            color: var(--ink-muted);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* ═══════════════════════════════════════
+           PROJECTS
+           ═══════════════════════════════════════ */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--rule-light);
+            border-radius: var(--radius);
+            padding: 1.2rem 1.3rem;
+            transition: all 0.25s;
+            position: relative;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent-border);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+        .project-card__period {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--ink-faint);
+            letter-spacing: 0.03em;
+            margin-bottom: 0.4rem;
+        }
+
+        .project-card__name {
+            font-family: var(--serif);
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 0.3rem;
+        }
+
+        .project-card__role {
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            margin-bottom: 0.4rem;
+        }
+
+        .project-card__funder {
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-card__desc {
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+            line-height: 1.55;
+            font-weight: 300;
+        }
+
+        /* ═══════════════════════════════════════
+           EDUCATION — VERTICAL TIMELINE
+           ═══════════════════════════════════════ */
+        .edu-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .edu-timeline::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 6px;
+            bottom: 6px;
+            width: 1px;
+            background: linear-gradient(to bottom, var(--accent), var(--rule));
+        }
+
+        .edu-item {
+            position: relative;
+            padding-bottom: 1.8rem;
+        }
+
+        .edu-item:last-child { padding-bottom: 0; }
+
+        .edu-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 7px;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 2px solid var(--accent);
+            z-index: 1;
+        }
+
+        .edu-item:first-child::before {
+            background: var(--accent);
+        }
+
+        .edu-item__date {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.04em;
+            margin-bottom: 0.15rem;
+        }
+
+        .edu-item__degree {
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: 1.1rem;
+            line-height: 1.25;
+        }
+
+        .edu-item__field {
+            font-style: italic;
+            font-size: 0.88rem;
+            color: var(--ink-secondary);
+        }
+
+        .edu-item__school {
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+            margin-top: 0.1rem;
+        }
+
+        /* ═══════════════════════════════════════
+           PUBLICATIONS — CATEGORIZED
+           ═══════════════════════════════════════ */
+        .pub-category {
+            margin-bottom: 2rem;
+        }
+
+        .pub-category:last-child { margin-bottom: 0; }
+
+        .pub-category__heading {
+            font-family: var(--serif);
+            font-size: 1.05rem;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--ink-secondary);
+            margin-bottom: 0.7rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 1px dotted var(--rule);
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+        }
+
+        .pub-category__count {
+            font-family: var(--sans);
+            font-size: 0.65rem;
+            font-weight: 500;
+            font-style: normal;
+            color: var(--bg);
+            background: var(--accent);
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pub-list {
+            list-style: none;
+        }
+
+        .pub-list__item {
+            padding: 0.45rem 0 0.45rem 1rem;
+            border-left: 2px solid transparent;
+            font-size: 0.84rem;
+            line-height: 1.6;
+            color: var(--ink-secondary);
+            transition: all 0.2s;
+            font-weight: 300;
+        }
+
+        .pub-list__item:hover {
+            border-left-color: var(--accent);
+            background: var(--accent-bg);
+            padding-left: 1.2rem;
+        }
+
+        /* ═══════════════════════════════════════
+           CONFERENCES
+           ═══════════════════════════════════════ */
+        .conf-list { list-style: none; }
+
+        .conf-item {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--rule-light);
+            display: grid;
+            grid-template-columns: 60px 1fr;
+            gap: 0 1rem;
+        }
+
+        .conf-item:last-child { border-bottom: none; }
+
+        .conf-item__year {
+            font-family: var(--serif);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--rule);
+            padding-top: 0.05rem;
+        }
+
+        .conf-item__title {
+            font-size: 0.88rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .conf-item__coauthors {
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .conf-item__meta {
+            font-size: 0.78rem;
+            color: var(--ink-faint);
+            margin-top: 0.1rem;
+            font-weight: 300;
+        }
+
+        /* ═══════════════════════════════════════
+           TEACHING
+           ═══════════════════════════════════════ */
+        .teaching-block {
+            font-size: 0.9rem;
+            color: var(--ink-secondary);
+            line-height: 1.7;
+            padding: 1.2rem 1.4rem;
+            background: var(--accent-bg);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            font-weight: 300;
+        }
+
+        /* ═══════════════════════════════════════
+           BOTTOM COLUMNS
+           ═══════════════════════════════════════ */
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 0 3.5rem;
+        }
+
+        /* ── Skills ── */
+        .skill-row {
+            display: flex;
+            gap: 0.8rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--rule-light);
+            align-items: baseline;
+        }
+
+        .skill-row:last-child { border-bottom: none; }
+
+        .skill-row__label {
+            font-weight: 500;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--ink);
+            min-width: 130px;
+            flex-shrink: 0;
+        }
+
+        .skill-row__items {
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        /* ── Languages ── */
+        .lang-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.45rem 0;
+            border-bottom: 1px dotted var(--rule-light);
+        }
+
+        .lang-item:last-child { border-bottom: none; }
+
+        .lang-item__name { font-weight: 500; font-size: 0.88rem; }
+
+        .lang-item__level {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--bg);
+            background: var(--ink-muted);
+            padding: 0.15rem 0.55rem;
+            border-radius: 2px;
+            letter-spacing: 0.03em;
+        }
+
+        /* ── Affiliations ── */
+        .affiliation-item {
+            padding: 0.4rem 0;
+            font-size: 0.85rem;
+            color: var(--ink-secondary);
+            padding-left: 1rem;
+            position: relative;
+            font-weight: 300;
+        }
+
+        .affiliation-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+            transform: translateY(-50%);
+        }
+
+        /* ═══════════════════════════════════════
+           FOOTER
+           ═══════════════════════════════════════ */
+        .footer {
+            margin-top: 3rem;
+            padding: 2rem 0 3rem;
+            border-top: 1px solid var(--rule);
+            font-size: 0.72rem;
+            color: var(--ink-faint);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .footer__location {
+            margin-top: 0.6rem;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        /* ═══════════════════════════════════════
+           PRINT
+           ═══════════════════════════════════════ */
+        @media print {
+          html { font-size: 11.5px; }
+          body { background: #fff; }
+          .page { padding: 0; max-width: 100%; }
+          .header { padding-top: 0; }
+
+          .section { break-inside: auto; }
+
+          .section__header { break-after: avoid; }
+          .edu-item,
+          .timeline__item,
+          .project-card,
+          .pub-category,
+          .conf-item,
+          .teaching-block,
+          .skill-row,
+          .lang-item,
+          .affiliation-item,
+          footer { break-inside: avoid; }
+
+          p { orphans: 3; widows: 3; }
+
+          .timeline__item:hover,
+          .project-card:hover,
+          .pub-list__item:hover { background: none; transform: none; border-color: transparent; box-shadow: none; padding-left: 1rem; }
+          .animate-up, .animate-fade { animation: none; opacity: 1; }
+          .header__rule { animation: none; transform: scaleX(1); }
+        }
+
+
+        /* ═══════════════════════════════════════
+           RESPONSIVE
+           ═══════════════════════════════════════ */
+        @media (max-width: 680px) {
+            html { font-size: 14px; }
+            .page { padding: 0 1.2rem; }
+            .header { padding-top: 2.5rem; }
+            .header__name { font-size: 2.4rem; }
+            .timeline__item { grid-template-columns: 1fr; }
+            .timeline__dates { padding-bottom: 0.1rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .conf-item { grid-template-columns: 1fr; }
+            .conf-item__year { display: none; }
+            .bottom-grid { grid-template-columns: 1fr; gap: 0; }
+            .skill-row { flex-direction: column; gap: 0.15rem; }
+            .skill-row__label { min-width: auto; }
+        }
+        
+        
+        .timeline__institution {
+          font-style: normal !important;
+        }
+
+        .timeline__role {
+          font-weight: 400 !important;
+        }
+
+        .pub-category__heading {
+          font-family: var(--sans);
+          font-weight: 400;
+          color: var(--ink-secondary);
+          font-variant-caps: all-small-caps;
+          margin-bottom: 0px;
+          padding-bottom: 0px;
+        }
+
+        .pub-category__count {
+          display: none;
+        }
+
+        .pub-category {
+          margin-bottom: 1rem;
+        }
+
+        .conf-item__year {
+          color: var(--ink-muted);
+        }
+
+
+        .conf-item__meta {
+          color: var(--ink-muted);
+        }
+
+        .header__title {
+          font-family: var(--serif);
+          font-style: normal;
+        }
+
+    </style>
+</head>
+
+<body>
+<div class="page">
+
+    <!-- ═══════ HEADER ═══════ -->
+    <header class="header">
+        <p class="header__eyebrow animate-up">Curriculum Vitae</p>
+        <h1 class="header__name animate-up"><jvar personal.name /></h1>
+        <p class="header__title animate-up"><jvar personal.title /></p>
+        <span class="header__rule"></span>
+        <div class="header__meta animate-up">
+            <span><a href="mailto:<jvar personal.email />"><jvar personal.email /></a></span>
+            <span><jvar personal.phone /></span>
+          <!--  <span><jvar personal.address />, <jvar personal.city /></span>-->
+            <span><jvar personal.birth_date /></span>
+        </div>
+        <p class="header__bio animate-up"><jvar personal.bio /></p>
+    </header>
+
+
+    <!-- ═══════ ESPERIENZA ═══════ -->
+    <section class="section">
+        <div class="section__header">
+            <h2 class="section__heading"><jvar work.label /></h2>
+            <span class="section__line"></span>
+        </div>
+        <ul class="timeline">
+            <jblock for entry in work.entries />
+            <li class="timeline__item">
+                <div class="timeline__dates"><jvar entry.from /> – <jvar entry.to /></div>
+                <div>
+                    <div class="timeline__role"><jvar entry.role /></div>
+                    <div class="timeline__institution"><jvar entry.institution /></div>
+                    <p class="timeline__desc"><jvar entry.description /></p>
+                </div>
+            </li>
+            <jblock endfor />
+        </ul>
+    </section>
+
+    <!-- ═══════ PROGETTI ═══════ -->
+    <section class="section">
+        <div class="section__header">
+            <h2 class="section__heading"><jvar projects.label /></h2>
+            <span class="section__line"></span>
+        </div>
+        <div class="projects-grid">
+            <jblock for entry in projects.entries />
+            <div class="project-card">
+                <div class="project-card__period"><jvar entry.from /> – <jvar entry.to /></div>
+                <div class="project-card__name"><jvar entry.name /></div>
+                <div class="project-card__role"><jvar entry.role /></div>
+                <div class="project-card__funder"><jvar entry.funder /></div>
+                <p class="project-card__desc"><jvar entry.description /></p>
+            </div>
+            <jblock endfor />
+        </div>
+    </section>
+
+    <!-- ═══════ FORMAZIONE ═══════ -->
+    <section class="section">
+        <div class="section__header">
+            <h2 class="section__heading"><jvar education.label /></h2>
+            <span class="section__line"></span>
+        </div>
+        <div class="edu-timeline">
+            <jblock for entry in education.entries />
+            <div class="edu-item">
+                <div class="edu-item__date"><jvar entry.date /></div>
+                <div class="edu-item__degree"><jvar entry.degree /></div>
+                <div class="edu-item__field"><jvar entry.field /></div>
+                <div class="edu-item__school"><jvar entry.school /></div>
+            </div>
+            <jblock endfor />
+        </div>
+    </section>
+
+
+    <!-- ═══════ PUBBLICAZIONI ═══════ -->
+    <section class="section">
+        <div class="section__header">
+            <h2 class="section__heading"><jvar publications.label /></h2>
+            <span class="section__line"></span>
+        </div>
+
+        <!-- Monografie -->
+        <div class="pub-category">
+            <div class="pub-category__heading">
+                <span class="pub-category__count"><jvar publications.monografie.entries|length /></span>
+                <jvar publications.monografie.label />
+            </div>
+            <ul class="pub-list">
+                <jblock for entry in publications.monografie.entries />
+                <li class="pub-list__item"><jvar entry /></li>
+                <jblock endfor />
+            </ul>
+        </div>
+
+        <!-- Curatele -->
+        <div class="pub-category">
+            <div class="pub-category__heading">
+                <span class="pub-category__count"><jvar publications.curatele.entries|length /></span>
+                <jvar publications.curatele.label />
+            </div>
+            <ul class="pub-list">
+                <jblock for entry in publications.curatele.entries />
+                <li class="pub-list__item"><jvar entry /></li>
+                <jblock endfor />
+            </ul>
+        </div>
+
+        <!-- Articoli peer-reviewed -->
+        <div class="pub-category">
+            <div class="pub-category__heading">
+                <span class="pub-category__count"><jvar publications.articoli.entries|length /></span>
+                <jvar publications.articoli.label />
+            </div>
+            <ul class="pub-list">
+                <jblock for entry in publications.articoli.entries />
+                <li class="pub-list__item"><jvar entry /></li>
+                <jblock endfor />
+            </ul>
+        </div>
+
+        <!-- Capitoli -->
+        <div class="pub-category">
+            <div class="pub-category__heading">
+                <span class="pub-category__count"><jvar publications.capitoli.entries|length /></span>
+                <jvar publications.capitoli.label />
+            </div>
+            <ul class="pub-list">
+                <jblock for entry in publications.capitoli.entries />
+                <li class="pub-list__item"><jvar entry /></li>
+                <jblock endfor />
+            </ul>
+        </div>
+
+        <!-- Atti di conferenze -->
+        <div class="pub-category">
+            <div class="pub-category__heading">
+                <span class="pub-category__count"><jvar publications.atti.entries|length /></span>
+                <jvar publications.atti.label />
+            </div>
+            <ul class="pub-list">
+                <jblock for entry in publications.atti.entries />
+                <li class="pub-list__item"><jvar entry /></li>
+                <jblock endfor />
+            </ul>
+        </div>
+
+        <!-- Recensioni -->
+        <div class="pub-category">
+            <div class="pub-category__heading">
+                <span class="pub-category__count"><jvar publications.recensioni.entries|length /></span>
+                <jvar publications.recensioni.label />
+            </div>
+            <ul class="pub-list">
+                <jblock for entry in publications.recensioni.entries />
+                <li class="pub-list__item"><jvar entry /></li>
+                <jblock endfor />
+            </ul>
+        </div>
+    </section>
+
+    <!-- ═══════ COMUNICAZIONI SCIENTIFICHE ═══════ -->
+    <section class="section">
+        <div class="section__header">
+            <h2 class="section__heading"><jvar conferences.label /></h2>
+            <span class="section__line"></span>
+            <span class="section__count"><jvar conferences.note /></span>
+        </div>
+        <ul class="conf-list">
+            <jblock for entry in conferences.entries />
+            <li class="conf-item">
+                <div class="conf-item__year"><jvar entry.date /></div>
+                <div>
+                    <div class="conf-item__title"><jvar entry.title /></div>
+<jblock if entry.coauthors and entry.coauthors != 'null' and (entry.coauthors|string)|trim />
+  <div class="conf-item__coauthors">con <jvar entry.coauthors /></div>
+<jblock endif />
+                    <div class="conf-item__meta"><jvar entry.event /> · <jvar entry.location /></div>
+                </div>
+            </li>
+            <jblock endfor />
+        </ul>
+    </section>
+
+    <!-- ═══════ DIDATTICA ═══════ -->
+    <section class="section">
+        <div class="section__header">
+            <h2 class="section__heading"><jvar teaching.label /></h2>
+            <span class="section__line"></span>
+        </div>
+        <div class="teaching-block">
+            <jvar teaching.description />
+        </div>
+    </section>
+
+    <!-- ═══════ COMPETENZE + LINGUE + AFFILIAZIONI ═══════ -->
+    <div class="bottom-grid">
+        <div>
+            <section class="section">
+                <div class="section__header">
+                    <h2 class="section__heading"><jvar skills.label /></h2>
+                    <span class="section__line"></span>
+                </div>
+                <div>
+                    <jblock for entry in skills.entries />
+                    <div class="skill-row">
+                        <span class="skill-row__label"><jvar entry.category /></span>
+                        <span class="skill-row__items"><jvar entry.content /></span>
+                    </div>
+                    <jblock endfor />
+                </div>
+            </section>
+        </div>
+        <div>
+            <section class="section">
+                <div class="section__header">
+                    <h2 class="section__heading"><jvar languages.label /></h2>
+                    <span class="section__line"></span>
+                </div>
+                <div>
+                    <jblock for entry in languages.entries />
+                    <div class="lang-item">
+                        <span class="lang-item__name"><jvar entry.name /></span>
+                        <span class="lang-item__level"><jvar entry.proficiency /></span>
+                    </div>
+                    <jblock endfor />
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section__header">
+                    <h2 class="section__heading"><jvar affiliations.label /></h2>
+                    <span class="section__line"></span>
+                </div>
+                <div>
+                    <jblock for entry in affiliations.entries />
+                    <div class="affiliation-item"><jvar entry.name /></div>
+                    <jblock endfor />
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ═══════ FOOTER ═══════ -->
+    <footer class="footer">
+        <p><jvar misc.footnote /></p>
+        <p class="footer__location"><jvar misc.location />, <jvar misc.date /></p>
+    </footer>
+
+</div>
+</body>
+
+</html>

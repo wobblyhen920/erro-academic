@@ -1,0 +1,13 @@
+skills:
+  label: Competenze
+  entries:
+  - category: Tecniche qualitative
+    content: interviste, focus group, etnografia, etnografia digitale, diary studies, NVivo
+  - category: Tecniche quantitative
+    content: questionari, LimeSurvey, analisi bivariata, analisi GIS, SPSS
+  - category: Analisi documentale
+    content: analisi del contenuto, policy analysis, analisi testuale
+  - category: Comunicazione scientifica
+    content: report, saggi scientifici, presentazioni, lezioni
+  - category: Digitale
+    content: HTML & CSS, PHP, Wordpress, Bash, Python, Web scraping  

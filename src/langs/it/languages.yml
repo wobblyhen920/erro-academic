@@ -1,0 +1,7 @@
+languages:
+  label: Lingue
+  entries:
+  - name: Inglese
+    proficiency: C1
+  - name: Francese
+    proficiency: A1

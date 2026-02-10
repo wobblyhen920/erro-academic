@@ -1,0 +1,235 @@
+conferences:
+  label: 'Comunicazioni scientifiche'
+  note: 'Elenco di interventi e attività in eventi scientifici nazionali e internazionali'
+  entries:
+
+    # 2026
+    - title: 'Geografie della dispersione. Scuola, spazio urbano e disuguaglianze educative a Roma'
+      coauthors: 'Gianfranco Zucca'
+      event: 'X Convegno SISEC. L’era del disordine. Conflitto e cooperazione nel capitalismo contemporaneo'
+      location: 'Università di Firenze'
+      date: 2026
+
+    # 2025
+    - title: 'Tra scuola e lavoro: le realtà dei giovani NEET e le loro sfide'
+      coauthors: 'Gianfranco Zucca'
+      event: '1° maggio con le A.C.L.I.'
+      location: 'Aspio Terme Camerano'
+      date: 2025
+
+    - title: 'I canali della partecipazione: soggetti, relazioni, asimmetrie'
+      event: 'Metropoli città medie paesi. Prospettive territoriali sulla partecipazione sociale'
+      location: 'Noto (SR), Palazzo Giavanti, Via A. Sofia 78'
+      date: 2025
+
+    - title: 'Margini mobili: Scuole in relazione, partecipazione sociale e disuguaglianze territoriali in contesti in transizione demografica negativa'
+      coauthors: 'Cecilia Ficcadenti, Flavia Parracciani, Andrea Pipitone, Paola Villa, Gianfranco Zucca'
+      event: 'Diseguaglianze e mobilità nel Mediterraneo: prospettive sociologiche sull’educazione in contesti di transizione'
+      date: 2025
+
+    # 2024 — comunicazioni
+    - title: 'Lost in transition. Giovani Neet in Italia: disparità e sfide tra aree urbane e rurali'
+      event: 'Università della Calabria, Dipartimento di Scienze Politiche e Sociali'
+      location: 'Università della Calabria'
+      date: 2024
+
+    - title: 'Robots and AI in Education: Navigating Imaginaries, Illusions, and Everyday Practice'
+      coauthors: 'Assunta Viteritti, Letizia Zampino'
+      event: 'EASST-4S 2024. Making and Doing Transformations'
+      location: 'Università di Amsterdam'
+      date: 2024
+
+    - title: 'Citizenship Education and International Pupil Mobility as tools for social justice'
+      coauthors: 'Giuseppe Ricotta, Eleonora Clerici, Valeria Damiani, Pietro Valentini'
+      event: 'Third International Conference of the journal ''Scuola Democratica'''
+      location: 'Università di Cagliari'
+      date: 2024
+
+    - title: 'Scuola e approcci critici alle piattaforme digitali: Un laboratorio di sociologia pubblica'
+      coauthors: 'Paolo Landri, Emiliano Grimaldi, Valeria Catanese, Fabio Esposito, Jessica Parola, Sara Pastore, Danilo Taglietti'
+      event: 'Reclaim the Tech 2024. Dentro, contro, oltre'
+      location: 'Bologna, Centro sociale Tpo'
+      date: 2024
+
+    # 2024 — organizzazione
+    - title: 'Panel Convenor — Navigating Techno-Futures in Education: Artificial Intelligence and/for Social Justice'
+      coauthors: 'Danilo Taglietti'
+      event: 'Third International Conference of the journal ''Scuola Democratica'''
+      location: 'Università di Cagliari'
+      date: 2024
+
+    - title: 'Componente del Comitato Organizzativo'
+      event: 'Third International Conference of the journal ''Scuola Democratica'''
+      location: 'Università di Cagliari'
+      date: 2024
+
+    - title: 'Panel Convenor — Il mosaico della coesione sociale'
+      event: 'Il mosaico «scomposto» della società civile. Giornata di studi IREF'
+      location: 'Università di Urbino'
+      date: 2024
+
+    # 2023
+    - title: 'AI e comunicazione pubblica. Questioni, concetti e casi di studio dalle ricerche QCPS'
+      event: 'La qualità della comunicazione pubblica istituzionale nell''era digitale. Seminario sui risultati del progetto QCPS'
+      location: 'Conferenza virtuale'
+      date: 2023
+
+    - title: 'The challenges of communicating the Italian Recovery Plan: Investigating models, strategies, practices, and rhetorics'
+      coauthors: 'Francesca Comunello, Alessandro Lovari, Alberto Marinelli'
+      event: 'European Communication Research and Education Association Conference 2023'
+      location: 'Università di Lisbona'
+      date: 2023
+
+    - title: 'Becoming-with the machinic ‘other’: Entangling with robots in digital videogaming'
+      event: 'STS Italia Conference 2023 (Science & Technology Studies Italia)'
+      location: 'Università di Bologna'
+      date: 2023
+
+    - title: 'Dentro i chatbot. Sguardi critici sull’intelligenza artificiale per la comunicazione pubblica'
+      coauthors: 'Francesca Comunello, Alessandro Lovari, Alberto Marinelli'
+      event: 'V Convegno Nazionale SISCC (Sociologia, Cultura, Comunicazione)'
+      location: 'Università di Bari'
+      date: 2023
+
+    - title: 'Panel Convenor — The obsession with techno-futures in education'
+      coauthors: 'Paolo Landri, Assunta Viteritti'
+      event: 'STS Italia Conference 2023 (Science & Technology Studies Italia)'
+      location: 'Università di Bologna'
+      date: 2023
+
+    # 2022
+    - title: 'Citizenship Education and International Pupil Mobility: Potential synergies and challenges in Italian Upper Secondary Schools'
+      coauthors: 'Eleonora Clerici, Valeria Damiani, Giuseppe Ricotta, Pietro Valentini'
+      event: 'IAIE International Conference 2022'
+      location: 'Conferenza virtuale'
+      date: 2022
+
+    - title: 'Intercultural attitudes, interests, and practices: A comparative empirical analysis for a democratic society'
+      coauthors: 'Orazio Giancola'
+      event: 'IAIE International Conference 2022'
+      location: 'Conferenza virtuale'
+      date: 2022
+
+    # 2021
+    - title: 'Homeschooling as an everyday practice: Reshaping responsibility in the fields of education'
+      coauthors: 'Giorgio Giovanelli'
+      event: '8th ERQ Conference (Etnografia e Ricerca Qualitativa)'
+      location: 'Conferenza virtuale'
+      date: 2021
+
+    - title: 'We as PhD researchers: A co-autoethnographic reflection'
+      coauthors: 'Cecilia Ficcadenti'
+      event: 'Second International Conference of the journal ''Scuola Democratica'''
+      location: 'Conferenza virtuale'
+      date: 2021
+
+    - title: 'Panel Convenor — Education and/as its making: Vulnerabilities in the sociomaterial worlds of learning'
+      coauthors: 'Assunta Viteritti'
+      event: '8th STS Italia Conference (Science and Technology Studies Italia)'
+      location: 'Conferenza virtuale'
+      date: 2021
+
+    - title: 'Panel Convenor — Education in a digital era. Epistemological and Methodological Challenges in the Ethnographic Field'
+      coauthors: 'Assunta Viteritti'
+      event: '8th ERQ Conference (Etnografia e Ricerca Qualitativa)'
+      location: 'Conferenza virtuale'
+      date: 2021
+
+    - title: 'Panel Convenor — ‘Boundary’ practices: Reinventing education across and beyond the forme scolaire'
+      coauthors: 'Giorgio Giovanelli'
+      event: 'Second International Conference of the journal ''Scuola Democratica'''
+      location: 'Conferenza virtuale'
+      date: 2021
+
+    - title: 'Thematic Stream Convenor — Reinventing Technology of/in Education'
+      coauthors: 'Emiliano Grimaldi, Paolo Landri, Roberto Maragliano, Mario Pireddu, Assunta Viteritti'
+      event: 'Second International Conference of the journal ''Scuola Democratica'''
+      location: 'Conferenza virtuale'
+      date: 2021
+
+    - title: 'Componente del Comitato Organizzativo'
+
+      event: 'Second International Conference of the journal ''Scuola Democratica'''
+      location: 'Conferenza virtuale'
+      date: 2021
+
+    # 2020
+    - title: 'Knowledge and the politics of quality: Opening the black box of the Dublin Descriptors'
+      event: 'IV Conferenza SISEC (Società Italiana di Sociologia Economica)'
+      location: 'Università di Torino'
+      date: 2020
+
+    - title: '(Micro)soluzioni di welfare: Un’esplorazione del fenomeno Tagesmutter in Italia'
+      coauthors: 'Cecilia Ficcadenti, Giorgio Giovanelli'
+      event: 'IV Conferenza SISEC (Società Italiana di Sociologia Economica)'
+      location: 'Università di Torino'
+      date: 2020
+
+    # 2019
+    - title: 'La platformisation dell’higher education in Italia: Le ‘università telematiche’'
+      event: 'III Riunione Scientifica del Dipartimento di Scienze Sociali ed Economiche'
+      location: 'Sapienza Università di Roma'
+      date: 2019
+
+    - title: 'Platform education and its vulnerabilities'
+      coauthors: 'Assunta Viteritti'
+      event: 'European Conference on Educational Research 2019'
+      location: 'Università di Amburgo'
+      date: 2019
+
+    - title: 'Platform education and democracy: A tentative mapping and a research agenda'
+      coauthors: 'Assunta Viteritti'
+      event: 'First International Conference of the journal ''Scuola Democratica'''
+      location: 'Università di Cagliari'
+      date: 2019
+
+    - title: 'Depoliticizing education in Italy: Further options to craft formative paths'
+      coauthors: 'Giorgio Giovanelli'
+      event: 'First International Conference of the journal ''Scuola Democratica'''
+      location: 'Università di Cagliari'
+      date: 2019
+
+    - title: 'Diventare una pratica: L’homeschooling in Italia'
+      coauthors: 'Giorgio Giovanelli'
+      event: 'Mesa Redonda València–Roma'
+      location: 'Università di Valencia'
+      date: 2019
+
+    - title: 'Panel Convenor — University teaching as a practice of knowledge democratization'
+      coauthors: 'Gioia Pompili, Assunta Viteritti'
+      event: 'First International Conference of the journal ''Scuola Democratica'''
+      location: 'Università di Cagliari'
+      date: 2019
+
+    - title: 'Componente del Comitato Organizzativo'
+      event: 'First International Conference of the journal ''Scuola Democratica'''
+      location: 'Università di Cagliari'
+      date: 2019
+
+    # 2018
+    - title: 'Saperi pratici e soggetti in azione: Riconnettere apprendimenti e identità in un’ecologia delle pratiche'
+      event: 'III Conferenza delle Dottorande e dei Dottorandi in Scienze Sociali'
+      location: 'Sapienza Università di Roma'
+      date: 2018
+
+    - title: 'Ciò che sfugge alla fissazione nell’essere: Materialità, sensazioni e atmosfere nell’apprendere non-formale e informale'
+      event: 'Conferenza AIS Educazione (Associazione Italiana di Sociologia)'
+      location: 'Università di Salerno'
+      date: 2018
+
+    - title: 'Muoversi tra contesti: Il ruolo dell’apprendimento per le ri/negoziazioni identitarie'
+      event: 'L’identità nelle scienze sociali. Individui, gruppi e comunità'
+      location: 'Università di Perugia'
+      date: 2018
+
+    # 2017
+    - title: 'Esperienze e competenza. Una reciprocità trasformativa'
+      event: 'Giornate di Studio per la Ricerca in Educazione'
+      location: 'Sapienza Università di Roma'
+      date: 2017
+
+    - title: 'Vivere il presente, progettare il futuro. L’esperienza sociale della transizione lavorativa'
+      event: 'Forum Giovani AIS X edizione. La sociologia del domani'
+      location: 'Università di Napoli ‘Federico II’ e Università di Napoli ‘Suor Orsola Benincasa’'
+      date: 2017
+
